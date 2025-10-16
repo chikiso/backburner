@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Discord Info Form</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f4f4f4;
+      padding: 30px;
+    }
+    h1 {
+      text-align: center;
+    }
+    form {
+      background: #fff;
+      padding: 20px;
+      max-width: 500px;
+      margin: auto;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    label {
+      display: block;
+      margin-top: 10px;
+      font-weight: bold;
+    }
+    input {
+      width: 100%;
+      padding: 8px;
+      margin-top: 5px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+    button {
+      margin-top: 15px;
+      padding: 10px 15px;
+      background-color: #5865F2;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    #message {
+      text-align: center;
+      margin-top: 20px;
+      font-size: 18px;
+      font-weight: bold;
+    }
+    #userList {
+      margin-top: 30px;
+      max-width: 600px;
+      margin: 30px auto 0;
+      background-color: #e6f7ff;
+      padding: 20px;
+      border-left: 5px solid #0099cc;
+      border-radius: 8px;
+    }
+    pre {
+      white-space: pre-wrap;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Gusto Discord, Sagot sa Form Ko Ayaw? Arayy Moh!</h1>
+  <audio id="bg-music" autoplay loop>
+  <source src="SpotiDown.App - Backburner - NIKI.mp3" type="audio/mpeg">
+  Your browser does not support the audio element.
+</audio>
+
+  <form id="discordForm">
+    <label>User:</label>
+    <input type="text" id="user" required>
+
+    <label>Display Name:</label>
+    <input type="text" id="dname" required>
+
+    <label>User ID:</label>
+    <input type="number" id="userid" required>
+
+    <label>Age:</label>
+    <input type="number" id="age" required>
+
+    <button type="submit">Submit</button>
+  </form>
+
+  <div id="message"></div>
+
+  <div id="userList">
+    <h2>Registered Users:</h2>
+    <pre id="output"></pre>
+  </div>
+
+  <script>
+    const form = document.getElementById('discordForm');
+    const output = document.getElementById('output');
+    const message = document.getElementById('message');
+
+    // Load existing users from localStorage
+    let users = JSON.parse(localStorage.getItem('discordUsers')) || [];
+
+    function updateUserList() {
+      output.textContent = users.map(u =>
+        `User: ${u.user}
+Display Name: ${u.dname}
+User ID: ${u.userid}
+Age: ${u.age}\n`
+      ).join('\n');
+    }
+
+    updateUserList();
+
+    form.addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      const user = document.getElementById('user').value.trim();
+      const dname = document.getElementById('dname').value.trim();
+      const userid = parseInt(document.getElementById('userid').value);
+      const age = parseInt(document.getElementById('age').value);
+
+      if (isNaN(userid) || isNaN(age)) {
+        alert("Please enter valid numeric values for User ID and Age.");
+        return;
+      }
+
+      const newUser = { user, dname, userid, age };
+      users.push(newUser);
+      localStorage.setItem('discordUsers', JSON.stringify(users));
+
+      // Show message
+      if (age >= 18) {
+        message.textContent = "Discordian yarn?";
+      } else {
+        message.textContent = "Gusto discord, aral ayaw?";
+      }
+
+      // Update list and reset form
+      updateUserList();
+      form.reset();
+    });
+  </script>
+
+</body>
+</html>
